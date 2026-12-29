@@ -1,19 +1,20 @@
 terraform {
   backend "s3" {
-    bucket         = "prod-e-cart-terraform-state"
-    key            = "Terraform/dev/terraform.tfstate"
-    region         = "ap-southeast-2"
-    use_lockfile     = true
+    bucket       = "prod-e-cart-terraform-state"
+    key          = "Terraform/dev/terraform.tfstate"
+    region       = "ap-southeast-2"
+    use_lockfile = true
   }
 
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 4.0"
+      version = "~> 5.0"
     }
   }
-  required_version = ">= 1.0.0"
+  required_version = ">= 1.10.0"
 }
+
 provider "aws" {
-  region = "ap-southeast-2"
+  region = var.aws_region
 }
