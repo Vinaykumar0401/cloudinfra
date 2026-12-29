@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: customer
+  labels:
+    app.kubernetes.io/name: customer
+    app.kubernetes.io/part-of: ecommerce
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: customer
+  ports:
+    - name: http
+      port: 8001
+      targetPort: http
+      protocol: TCP
